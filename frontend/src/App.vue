@@ -93,7 +93,36 @@ const updateStatusMessage = () => {
 
 onMounted(() => {
   startGame();
+  loadCozeWebSDK();
 });
+
+const loadCozeWebSDK = () => {
+  const webSdkScript = document.createElement('script');
+  webSdkScript.src = 'https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.20/libs/cn/index.js';
+  webSdkScript.async = true;
+  
+  webSdkScript.onload = () => {
+    try {
+      new (window as any).CozeWebSDK.WebChatClient({
+        config: {
+          bot_id: '7608603804518318080'
+        },
+        auth: {
+          type: 'token',
+          token: 'pat_ed1908945f1f566e9d33bd17b005a51779d49d934ccef95e92274b097f4d5bbb'
+        }
+      });
+    } catch (error) {
+      console.error('Failed to initialize CozeWebSDK:', error);
+    }
+  };
+  
+  webSdkScript.onerror = (error) => {
+    console.error('Failed to load CozeWebSDK:', error);
+  };
+  
+  document.head.appendChild(webSdkScript);
+};
 </script>
 
 <template>
